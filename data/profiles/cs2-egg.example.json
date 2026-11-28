@@ -1,0 +1,25 @@
+{
+  "id": "cs2-egg",
+  "name": "CS2 Egg (example placeholder)",
+  "description": "Yarın için şablon. enabled=false — repo/path'leri doldurunca aktif edilir.",
+  "enabled": false,
+  "match": {
+    "egg_ids": [],
+    "docker_image_contains": ["cs2", "counter-strike"],
+    "volume_marker": "server.json"
+  },
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/example/cs2-egg.git",
+    "ref": "main"
+  },
+  "sync": {
+    "files": [],
+    "dirs": []
+  },
+  "patch": {},
+  "restart": {
+    "mode": "docker_name_uuid",
+    "wait_seconds": 5
+  }
+}

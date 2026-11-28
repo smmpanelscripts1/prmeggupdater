@@ -1,0 +1,51 @@
+{
+  "id": "nginx-egg",
+  "name": "Nginx Egg (Prime Panel)",
+  "description": "Privacy/error pages, harden snippets, PHP expose_php off, backup-file denials. Syncs volume files then restarts matching containers.",
+  "enabled": true,
+  "match": {
+    "egg_ids": [17],
+    "docker_image_contains": ["pterodactyl-nginx-egg", "nginx-egg"],
+    "volume_marker": "nginx/conf.d/default.conf"
+  },
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/smmpanelscripts1/pterodactyl-nginx-egg.git",
+    "ref": "main"
+  },
+  "sync": {
+    "files": [
+      "nginx/snippets/prm-errors.conf",
+      "nginx/snippets/prm-harden.conf",
+      "nginx/snippets/php-enabled.conf",
+      "modules/nginx/start.sh",
+      "modules/nginx/apply-settings.sh"
+    ],
+    "dirs": [
+      "nginx/errors"
+    ]
+  },
+  "patch": {
+    "server_tokens_off": true,
+    "ensure_includes": [
+      "include /home/container/nginx/snippets/prm-errors.conf;",
+      "include /home/container/nginx/snippets/prm-harden.conf;"
+    ],
+    "ensure_backup_deny": true,
+    "php_ini": {
+      "expose_php": "Off",
+      "html_errors": "Off",
+      "session.name": "sid"
+    },
+    "php_pool_flags": [
+      "php_admin_flag[expose_php] = off",
+      "php_admin_flag[display_errors] = off",
+      "php_admin_flag[html_errors] = off",
+      "php_admin_flag[log_errors] = on"
+    ]
+  },
+  "restart": {
+    "mode": "docker_name_uuid",
+    "wait_seconds": 8
+  }
+}
