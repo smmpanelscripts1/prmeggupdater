@@ -1,33 +1,27 @@
 # PRM Egg Updater
 
-Egg profillerine göre sunucu volume’larını GitHub’dan senkronlar ve (opsiyonel) Docker container’ları restart eder.
+Syncs selected files from a Git egg repo into matching server volumes, applies config patches, then optionally restarts containers by UUID.
 
-## MVP
+Profiles live in `data/profiles/*.json`. Active default: `nginx-egg`. Example stub: `cs2-egg.example.json`.
 
-- Profil registry: `data/profiles/*.json`
-- İlk aktif profil: **nginx-egg** (privacy / error pages / harden)
-- CS2 için örnek: `cs2-egg.example.json` (disabled)
+## Requirements
 
-## Gereksinim
+- Volume root reachable from the panel process (`volume_root`, default `/var/lib/pterodactyl/volumes` or `/peto-volumes`)
+- `git` and `docker` available to that process
+- Single-node layout (panel can write volumes / talk to the Docker socket)
 
-Panel process’inin şunlara erişmesi gerekir:
+## Install
 
-- `/var/lib/pterodactyl/volumes` (veya ayardaki `volume_root`)
-- `git`, `docker` CLI
-- Tek node / volume’lar panel host’unda
+```bash
+blueprint -install prmeggupdater
+```
 
-## Kullanım
+Admin UI: preview → dry-run → apply.
 
-1. `blueprint -install prmeggupdater`
-2. Admin → **Egg Updater**
-3. Profil seç → Önizle → Dry-run → Uygula
+## Profile fields
 
-## Yeni egg profili
-
-`data/profiles/my-egg.json` ekle:
-
-- `match.egg_ids` / `docker_image_contains` / `volume_marker`
-- `source.repo`
-- `sync.files` / `sync.dirs`
-- `patch` (opsiyonel)
-- `restart.mode = docker_name_uuid`
+- `match`: `egg_ids`, `docker_image_contains`, `volume_marker`
+- `source`: `type=git`, `repo`, `ref`
+- `sync`: `files`, `dirs`
+- `patch`: nginx/php hardening helpers
+- `restart.mode`: `docker_name_uuid`
