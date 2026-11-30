@@ -29,7 +29,7 @@
 <div class="prm-eu">
   <div style="margin-bottom:14px">
     <h2 style="margin:0 0 4px;font-size:20px;font-weight:700">PRM Egg Updater</h2>
-    <p class="eu-muted" style="margin:0">Egg profillerine göre volume sync + rolling restart. Şu an ana profil: <strong>nginx-egg</strong>. CS2 vb. yarın aynı registry’ye eklenir.</p>
+    <p class="eu-muted" style="margin:0">Egg profillerine göre volume senkronizasyonu ve yeniden başlatma.</p>
   </div>
 
   @if(session('success'))
@@ -79,7 +79,7 @@
           <button type="submit" class="btn btn-default">Kaydet</button>
         </div>
       </form>
-      <p class="eu-muted" style="margin-top:10px">Panel ile Wings volume’ları aynı makinede olmalı (local docker / tek node). Multi-node için sonra node agent eklenir.</p>
+      <p class="eu-muted" style="margin-top:10px">Panel ve volume’lar aynı makinede olmalıdır.</p>
     </div>
   </div>
 
